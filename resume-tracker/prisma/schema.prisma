@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model JobDescription {
+  id        String      @id @default(cuid())
+  title     String
+  content   String
+  skills    String      @default("[]")
+  createdAt DateTime    @default(now())
+  candidates Candidate[]
+}
+
+model Candidate {
+  id               String   @id @default(cuid())
+  name             String
+  email            String?
+  phone            String?
+  resumeText       String
+  resumeFileName   String
+  resumeFilePath   String
+  skills           String   @default("[]")
+  experience       String?
+  education        String?
+  matchScore       Float    @default(0)
+  skillsScore      Float    @default(0)
+  experienceScore  Float    @default(0)
+  educationScore   Float    @default(0)
+  keywordScore     Float    @default(0)
+  matchedSkills    String   @default("[]")
+  missingSkills    String   @default("[]")
+  rank             Int      @default(0)
+  jobDescriptionId String
+  jobDescription   JobDescription @relation(fields: [jobDescriptionId], references: [id], onDelete: Cascade)
+  createdAt        DateTime @default(now())
+}
